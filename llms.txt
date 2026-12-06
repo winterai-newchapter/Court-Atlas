@@ -2,7 +2,7 @@
 
 > Follow the 2026 tennis season: a world map of ATP and WTA tournaments, live draws with win probabilities, player form and past champions. Draws and results come from Wikipedia and refresh every 15 minutes during tournaments; win probabilities are a Court Atlas Elo estimate, not betting odds.
 
-Draws last fetched 2026-12-03T19:52:55Z. Every page links to the Wikipedia pages it draws on. Shop links on the Strings page are affiliate links.
+Draws last fetched 2026-12-06T22:17:17Z. Every page links to the Wikipedia pages it draws on. Shop links on the Strings page are affiliate links.
 
 ## Topics
 
@@ -73,18 +73,18 @@ Draws last fetched 2026-12-03T19:52:55Z. Every page links to the Wikipedia pages
 - [China Open (ATP) 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/beia.html): ATP 500, hard, Beijing, Sep 30 – Oct 6; won by Novak Djokovic
 - [Japan Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/tyo.html): ATP 500, hard, Tokyo, Sep 30 – Oct 6; won by Carlos Alcaraz
 - [Shanghai Masters 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/sha.html): ATP 1000, hard, Shanghai, Oct 7–18; won by Alejandro Davidovich Fokina
-- [Wuhan Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/wuh.html): WTA 1000, hard, Wuhan, Oct 12–18
+- [Wuhan Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/wuh.html): WTA 1000, hard, Wuhan, Oct 12–18; won by Maja Chwalińska
 - [Almaty Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/ala.html): ATP 250, hard, Almaty, Oct 19–25; won by Daniil Medvedev
 - [Lyon Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/lyo.html): ATP 250, hard, Lyon, Oct 19–25; won by Lorenzo Musetti
 - [European Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/bru.html): ATP 250, hard, Brussels, Oct 19–25; won by Tallon Griekspoor
-- [Pan Pacific Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/tyow.html): WTA 500, hard, Tokyo, Oct 26 – Nov 1
+- [Pan Pacific Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/tyow.html): WTA 500, hard, Tokyo, Oct 26 – Nov 1; won by Diana Shnaider
 - [Swiss Indoors 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/bsl.html): ATP 500, hard, Basel, Oct 26 – Nov 1; won by Valentin Vacherot
 - [Vienna Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/vie.html): ATP 500, hard, Vienna, Oct 26 – Nov 1; won by Carlos Alcaraz
-- [WTA Finals 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/wtaf.html): WTA Season Finals, hard, Riyadh, Nov 1–8
-- [Paris Masters 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/par.html): ATP 1000, hard, Paris (Nanterre), Nov 2–8
-- [Stockholm Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/sto.html): ATP 250, hard, Stockholm, Nov 8–14
+- [WTA Finals 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/wtaf.html): WTA Season Finals, hard, Riyadh, Nov 1–8; won by Mirra Andreeva
+- [Paris Masters 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/par.html): ATP 1000, hard, Paris (Nanterre), Nov 2–8; won by Carlos Alcaraz
+- [Stockholm Open 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/sto.html): ATP 250, hard, Stockholm, Nov 8–14; won by Taylor Fritz
 - [ATP Finals 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/atpf.html): ATP Season Finals, hard, Turin, Nov 15–22; won by Carlos Alcaraz
-- [Davis Cup Final 8 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/dc.html): ATP Team event, hard, Bologna, Nov 24–29
+- [Davis Cup Final 8 2026](https://winterai-newchapter.github.io/Court-Atlas/tournament/dc.html): ATP Team event, hard, Bologna, Nov 24–29; won by Italy
 
 ## Top 10 players (rankings of September 28, 2026)
 
@@ -111,5 +111,5 @@ Draws last fetched 2026-12-03T19:52:55Z. Every page links to the Wikipedia pages
 
 ## Optional
 
-- [All 513 player pages](https://winterai-newchapter.github.io/Court-Atlas/players.html): results, last 10 matches, surface win rates, head-to-head and Elo for every player in the covered draws
+- [All 515 player pages](https://winterai-newchapter.github.io/Court-Atlas/players.html): results, last 10 matches, surface win rates, head-to-head and Elo for every player in the covered draws
 - [Sitemap](https://winterai-newchapter.github.io/Court-Atlas/sitemap.xml)

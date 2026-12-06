@@ -1,4 +1,4 @@
-/* Court Atlas data — 2026 season, compiled 5 Oct 2026 from Wikipedia season, Masters 1000, WTA 1000 and ranking pages.
+/* Court Atlas data — 2026 season, compiled 5 Oct 2026 (Wikipedia pages for the Oct–Nov events added 6 Dec 2026) from Wikipedia season, Masters 1000, WTA 1000 and ranking pages.
    w: the Wikipedia page behind each tour's results. scripts/fetch-draws.mjs reads these and writes src/draws.js (draws, matches, TODAY). */
 
 const T = [
@@ -58,16 +58,16 @@ const T = [
  {id:'beia',name:'China Open (ATP)',city:'Beijing',co:'China',lat:39.9,lon:116.4,s:'2026-09-30',e:'2026-10-06',lv:'500',tour:'ATP',sf:'hard',w:{ATP:"2026 China Open – Men's singles"},res:[]},
  {id:'tyo',name:'Japan Open',city:'Tokyo',co:'Japan',lat:35.64,lon:139.79,s:'2026-09-30',e:'2026-10-06',lv:'500',tour:'ATP',sf:'hard',w:{ATP:"2026 Japan Open Tennis Championships – Singles"},res:[]},
  {id:'sha',name:'Shanghai Masters',city:'Shanghai',co:'China',lat:31.23,lon:121.47,s:'2026-10-07',e:'2026-10-18',lv:'1000',tour:'ATP',sf:'hard',w:{ATP:"2026 Rolex Shanghai Masters – Singles"},res:[]},
- {id:'wuh',name:'Wuhan Open',city:'Wuhan',co:'China',lat:30.59,lon:114.3,s:'2026-10-12',e:'2026-10-18',lv:'1000',tour:'WTA',sf:'hard',res:[]},
+ {id:'wuh',name:'Wuhan Open',city:'Wuhan',co:'China',lat:30.59,lon:114.3,s:'2026-10-12',e:'2026-10-18',lv:'1000',tour:'WTA',sf:'hard',w:{WTA:"2026 Wuhan Open – Singles"},res:[]},
  {id:'ala',name:'Almaty Open',city:'Almaty',co:'Kazakhstan',lat:43.24,lon:76.89,s:'2026-10-19',e:'2026-10-25',lv:'250',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Almaty Open – Singles"},res:[{t:'ATP',w:'Daniil Medvedev',r:'Nikoloz Basilashvili',sc:'6–7(6), 6–1, 6–3'}]},
  {id:'lyo',name:'Lyon Open',city:'Lyon',co:'France',lat:45.76,lon:4.84,s:'2026-10-19',e:'2026-10-25',lv:'250',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Grand Prix Auvergne-Rhône-Alpes – Singles"},res:[{t:'ATP',w:'Lorenzo Musetti',r:'Taylor Fritz',sc:'6–3, 6–4'}]},
  {id:'bru',name:'European Open',city:'Brussels',co:'Belgium',lat:50.85,lon:4.35,s:'2026-10-19',e:'2026-10-25',lv:'250',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 European Open – Singles"},res:[{t:'ATP',w:'Tallon Griekspoor',r:'Jan-Lennard Struff',sc:'4–6, 6–3, 6–4'}]},
- {id:'tyow',name:'Pan Pacific Open',city:'Tokyo',co:'Japan',lat:35.64,lon:139.79,s:'2026-10-26',e:'2026-11-01',lv:'500',tour:'WTA',sf:'hard',res:[]},
+ {id:'tyow',name:'Pan Pacific Open',city:'Tokyo',co:'Japan',lat:35.64,lon:139.79,s:'2026-10-26',e:'2026-11-01',lv:'500',tour:'WTA',sf:'hard',w:{WTA:"2026 Toray Pan Pacific Open – Singles"},res:[]},
  {id:'bsl',name:'Swiss Indoors',city:'Basel',co:'Switzerland',lat:47.54,lon:7.62,s:'2026-10-26',e:'2026-11-01',lv:'500',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Swiss Indoors – Singles"},res:[]},
  {id:'vie',name:'Vienna Open',city:'Vienna',co:'Austria',lat:48.2,lon:16.33,s:'2026-10-26',e:'2026-11-01',lv:'500',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Erste Bank Open – Singles"},res:[]},
- {id:'par',name:'Paris Masters',city:'Paris (Nanterre)',co:'France',lat:48.9,lon:2.23,s:'2026-11-02',e:'2026-11-08',lv:'1000',tour:'ATP',sf:'hard',indoor:true,res:[]},
- {id:'wtaf',name:'WTA Finals',city:'Riyadh',co:'Saudi Arabia',lat:24.71,lon:46.68,s:'2026-11-01',e:'2026-11-08',lv:'Finals',tour:'WTA',sf:'hard',indoor:true,res:[],approx:true},
- {id:'sto',name:'Stockholm Open',city:'Stockholm',co:'Sweden',lat:59.35,lon:18.08,s:'2026-11-08',e:'2026-11-14',lv:'250',tour:'ATP',sf:'hard',indoor:true,res:[]},
+ {id:'par',name:'Paris Masters',city:'Paris (Nanterre)',co:'France',lat:48.9,lon:2.23,s:'2026-11-02',e:'2026-11-08',lv:'1000',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Paris Masters – Singles"},res:[]},
+ {id:'wtaf',name:'WTA Finals',city:'Riyadh',co:'Saudi Arabia',lat:24.71,lon:46.68,s:'2026-11-01',e:'2026-11-08',lv:'Finals',tour:'WTA',sf:'hard',indoor:true,w:{WTA:"2026 WTA Finals – Singles"},res:[],approx:true},
+ {id:'sto',name:'Stockholm Open',city:'Stockholm',co:'Sweden',lat:59.35,lon:18.08,s:'2026-11-08',e:'2026-11-14',lv:'250',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 Stockholm Open – Singles"},res:[]},
  {id:'atpf',name:'ATP Finals',city:'Turin',co:'Italy',lat:45.07,lon:7.69,s:'2026-11-15',e:'2026-11-22',lv:'Finals',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 ATP Finals – Singles"},res:[]},
  {id:'dc',name:'Davis Cup Final 8',city:'Bologna',co:'Italy',lat:44.49,lon:11.34,s:'2026-11-24',e:'2026-11-29',lv:'Team',tour:'ATP',sf:'hard',indoor:true,w:{Team:"2026 Davis Cup Finals"},res:[]},
 ];

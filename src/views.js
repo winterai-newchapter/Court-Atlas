@@ -81,6 +81,13 @@ function predict(a, b, sf){
 }
 const eloRank = tour => Object.keys(ELO).filter(s => pTour(s) === tour && ELO[s].n >= 10).sort((x, y) => ELO[y].r - ELO[x].r);
 
+/* ---------- team events (Davis Cup Finals, from TIES) ---------- */
+const NATION = {ARG:'Argentina', AUS:'Australia', AUT:'Austria', BEL:'Belgium', BRA:'Brazil', CAN:'Canada', CHI:'Chile', COL:'Colombia',
+  CRO:'Croatia', CZE:'Czechia', DEN:'Denmark', ESP:'Spain', FIN:'Finland', FRA:'France', GBR:'Great Britain', GER:'Germany', GRE:'Greece',
+  HUN:'Hungary', ITA:'Italy', JPN:'Japan', KAZ:'Kazakhstan', KOR:'South Korea', NED:'Netherlands', NOR:'Norway', POL:'Poland',
+  POR:'Portugal', SRB:'Serbia', SUI:'Switzerland', SWE:'Sweden', USA:'United States'};
+const nation = c => NATION[c] || c;
+
 function reindex(){
   MATCHES.length = 0;
   for (const k in BYP) delete BYP[k];
@@ -94,6 +101,13 @@ function reindex(){
       const [, a, b, w, sc] = fin;
       t.res.push({t:tour, w:pName(w === 0 ? a : b), r:pName(w === 0 ? b : a), sc});
     }
+  }
+  // Likewise a decided Davis Cup Finals tie: the winning nation becomes the team result
+  for (const [key, tv] of Object.entries(typeof TIES !== 'undefined' ? TIES : {})){
+    const t = TBY[key.split('/')[0]], fin = tv.ties.find(x => x.r.toLowerCase() === 'final' && x.w >= 0);
+    if (!t || !fin || t.res.some(r => r.t === 'Team')) continue;
+    const [w, l] = fin.w === 0 ? [fin.a, fin.b] : [fin.b, fin.a];
+    t.res.push({t:'Team', w:nation(w), r:nation(l), sc:`${Math.max(fin.sa, fin.sb)}–${Math.min(fin.sa, fin.sb)}`});
   }
   MATCHES.sort((x, y) => d(x.t.s) - d(y.t.s) || x.t.id.localeCompare(y.t.id) || x.ro - y.ro);
   MATCHES.forEach(m => [m.a, m.b].forEach(s => (BYP[s] = BYP[s] || []).push(m)));
@@ -220,11 +234,6 @@ const matchLine = (m, focus) => {
   return `<li class="${focus ? (w === focus ? 'won' : 'lost') : ''}"><span><b>${pLink(w)}</b> <span class="ex">d.</span> ${pLink(l)}</span><span class="mono ex">${esc(m.sc || '—')}</span></li>`;
 };
 /* ---------- team events (Davis Cup Finals, from TIES) ---------- */
-const NATION = {ARG:'Argentina', AUS:'Australia', AUT:'Austria', BEL:'Belgium', BRA:'Brazil', CAN:'Canada', CHI:'Chile', COL:'Colombia',
-  CRO:'Croatia', CZE:'Czechia', DEN:'Denmark', ESP:'Spain', FIN:'Finland', FRA:'France', GBR:'Great Britain', GER:'Germany', GRE:'Greece',
-  HUN:'Hungary', ITA:'Italy', JPN:'Japan', KAZ:'Kazakhstan', KOR:'South Korea', NED:'Netherlands', NOR:'Norway', POL:'Poland',
-  POR:'Portugal', SRB:'Serbia', SUI:'Switzerland', SWE:'Sweden', USA:'United States'};
-const nation = c => NATION[c] || c;
 const tieKey = t => typeof TIES !== 'undefined' && TIES[`${t.id}/Team`] ? `${t.id}/Team` : null;
 const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dayLabel = s => s ? `${WD[d(s).getDay()]}, ${fmt(s)}` : 'Date TBA';
