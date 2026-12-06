@@ -71,6 +71,19 @@ const T = [
  {id:'atpf',name:'ATP Finals',city:'Turin',co:'Italy',lat:45.07,lon:7.69,s:'2026-11-15',e:'2026-11-22',lv:'Finals',tour:'ATP',sf:'hard',indoor:true,w:{ATP:"2026 ATP Finals – Singles"},res:[]},
  {id:'dc',name:'Davis Cup Final 8',city:'Bologna',co:'Italy',lat:44.49,lon:11.34,s:'2026-11-24',e:'2026-11-29',lv:'Team',tour:'ATP',sf:'hard',indoor:true,w:{Team:"2026 Davis Cup Finals"},res:[]},
 ];
+
+/* Next season's opening events, from Wikipedia's 2027 ATP Tour and 2027 WTA Tour schedules (published calendar as of 27 Nov 2026).
+   Shown only on the home page's upcoming list once the 2026 events are over; they get full pages when the site moves to 2027.
+   United Cup and Australian Open dates are from their 2027 pages (Australian Open: main draw). approx: only the calendar week is published. */
+const NEXT = [
+ {name:'United Cup',city:'Perth & Sydney',s:'2027-01-01',e:'2027-01-10',tour:'BOTH',sf:'hard',w:'2027 United Cup'},
+ {name:'Brisbane International',city:'Brisbane',s:'2027-01-03',e:'2027-01-10',tour:'BOTH',sf:'hard',approx:true,w:'2027 ATP Tour'},
+ {name:'Hong Kong Open',city:'Hong Kong',s:'2027-01-03',e:'2027-01-10',tour:'ATP',sf:'hard',approx:true,w:'2027 ATP Tour'},
+ {name:'ASB Classic',city:'Auckland',s:'2027-01-03',e:'2027-01-16',tour:'BOTH',sf:'hard',approx:true,w:'2027 ATP Tour'},
+ {name:'Adelaide International',city:'Adelaide',s:'2027-01-10',e:'2027-01-16',tour:'BOTH',sf:'hard',approx:true,w:'2027 ATP Tour'},
+ {name:'Hobart International',city:'Hobart',s:'2027-01-10',e:'2027-01-16',tour:'WTA',sf:'hard',approx:true,w:'2027 WTA Tour'},
+ {name:'Australian Open',city:'Melbourne',s:'2027-01-17',e:'2027-01-31',tour:'BOTH',sf:'hard',w:'2027 Australian Open'},
+];
 const LV = {GS:{n:'Grand Slam',r:9},Finals:{n:'Season Finals',r:7.5},'1000':{n:'1000',r:7},Team:{n:'Team event',r:6},'500':{n:'500',r:5.5},'250':{n:'250',r:4.5}};
 const SF = {hard:'Hard',clay:'Clay',grass:'Grass'};
 

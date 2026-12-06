@@ -327,7 +327,10 @@ function recentList(){
   return [...done, ...next].map(t => {
     const st = status(t), sub = t.res[0] ? `Won by ${t.res.map(r => r.w).join(' · ')}` : `${range(t)} · ${t.city}`;
     return `<a href="${tHref(t)}"><i class="dot ${t.sf}"></i><span><span class="nm">${t.name}</span><br><span class="sub">${sub}</span></span><span class="st ${st}">${ST[st]}</span></a>`;
-  }).join('');
+  }).join('')
+  // Once the season is over, fill the upcoming slots with next season's first events (NEXT in data.js; no pages yet, so they link to Wikipedia)
+  + (typeof NEXT === 'undefined' ? [] : NEXT.filter(t => TODAY <= d(t.e)).slice(0, 3 - next.length)).map(t =>
+    `<a href="${wikiUrl(t.w)}" rel="external"><i class="dot ${t.sf}"></i><span><span class="nm">${t.name} ${d(t.s).getFullYear()}</span><br><span class="sub">${range(t)}${t.approx ? ' (tentative)' : ''} · ${t.city}</span></span><span class="st ${status(t)}">${ST[status(t)]}</span></a>`).join('');
 }
 // Statistics: ranking points and covered titles per tour, then career majors. v is 'all', 'ATP' or 'WTA'.
 function statsHtml(v){
