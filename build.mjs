@@ -102,7 +102,7 @@ const WEBSITE = {'@context':'https://schema.org', '@type':'WebSite', '@id':`${SI
 // Stands in for the page's last-modified date until write() knows it (see LASTMOD below)
 const MODIFIED = '%%MODIFIED%%';
 
-function doc({title, desc, path, head, body, jsonld = [], type = 'website'}){
+function doc({title, desc, path, head, body, jsonld = [], type = 'website', search}){
   const url = SITE + path, base = '../'.repeat(path.split('/').length - 1);
   // Every page states when it last changed; a ProfilePage carries the date itself
   const page = jsonld.some(o => o['@type'] === 'ProfilePage') ? [] : [{'@context':'https://schema.org', '@type':'WebPage', '@id':url, url, name:title,
@@ -113,7 +113,8 @@ function doc({title, desc, path, head, body, jsonld = [], type = 'website'}){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${V.esc(title)}</title>
-<meta name="description" content="${attr(desc)}">
+${search ? `<meta name="claude:search" content="${attr(search)}">
+` : ''}<meta name="description" content="${attr(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:site_name" content="${BRAND}">
 <meta property="og:type" content="${type}">
@@ -226,7 +227,9 @@ ${main}
 <div class="wrap">${footer('')}</div>`;
   const homeHead = `${FONTS('')}\n${scripts({map:true, live:true, poll:true}, '')}`;
   write(`${S.dir}index.html`, doc({title:pick(HOME.title, S.year), desc:pick(HOME.desc, S.year), path:S.dir, head:homeHead, body:homeBody,
-    jsonld:S.archive ? [crumbsLd(seasonCrumbs())] : [WEBSITE]}));
+    jsonld:S.archive ? [crumbsLd(seasonCrumbs())] : [WEBSITE],
+    // Search text for the claude.ai artifact this home page is published as
+    search:S.archive ? null : `A tennis season guide: a world map of the ${S.year} ATP and WTA tournaments with draws, results and Elo win probabilities, player profiles and statistics. Also a Grand Slam champions archive, a tennis history timeline, racket specs and a string finder, with earlier seasons kept as archives. Bold condensed headlines over a pale green-grey page, like a sports almanac.`}));
   if (!S.archive){
     fs.mkdirSync('.artifact', {recursive:true});
     fs.writeFileSync('.artifact/index.html', `<title>${BRAND}</title>\n${homeHead}\n${homeBody}\n`);
