@@ -1,11 +1,14 @@
-// Downloads the Wikipedia singles draw for every tournament in src/data.js that names one (field `w`),
-// parses the bracket templates into matches, and writes src/draws.js.
+// Downloads the Wikipedia singles draw for every tournament of the current season (the newest src/seasons/<year>/season.js)
+// that names one (field `w`), parses the bracket templates into matches, and writes draws.js next to it.
+// Archived seasons keep the draws.js they had when the next season started.
 // Run: node scripts/fetch-draws.mjs && node build.mjs
 import fs from 'fs';
 
 const UA = {'User-Agent': 'CourtAtlas/1.0 (https://github.com/winterai-newchapter/court-atlas)'};
 const API = 'https://en.wikipedia.org/w/api.php';
-const { T, PLAYERS } = new Function(fs.readFileSync('src/data.js', 'utf8') + ';return {T, PLAYERS};')();
+const YEAR = fs.readdirSync('src/seasons').filter(y => /^\d{4}$/.test(y) && fs.existsSync(`src/seasons/${y}/season.js`)).sort().at(-1);
+const OUTFILE = `src/seasons/${YEAR}/draws.js`;
+const { T, PLAYERS } = new Function(fs.readFileSync('src/data.js', 'utf8') + '\n' + fs.readFileSync(`src/seasons/${YEAR}/season.js`, 'utf8') + ';return {T, PLAYERS};')();
 
 // The parser is shared with the browser's live refresh (src/live.js)
 const { slug, parseDraw, toDraw, wiki, parseTies } = new Function(fs.readFileSync('src/parse.js', 'utf8') + ';return WIKIDRAW;')();
@@ -73,6 +76,6 @@ const DRAWS = ${JSON.stringify(DRAWS)};
    ties [{r round, d date, a, b IOC codes, sa, sb tie score, w winner (0 a, 1 b, -1 open), rb rubbers [{a, b names, w, sc, np not played}]}] */
 const TIES = ${JSON.stringify(TIES)};
 `;
-fs.writeFileSync('src/draws.js', out);
+fs.writeFileSync(OUTFILE, out);
 const n = Object.values(DRAWS).reduce((a, x) => a + x.m.length, 0);
-console.log(`wrote src/draws.js: ${Object.keys(DRAWS).length} draws, ${n} matches, ${Object.keys(PEOPLE).length} players, ${(out.length/1024).toFixed(0)} KB`);
+console.log(`wrote ${OUTFILE}: ${Object.keys(DRAWS).length} draws, ${n} matches, ${Object.keys(PEOPLE).length} players, ${(out.length/1024).toFixed(0)} KB`);

@@ -27,7 +27,7 @@
         </div>
       </div>
       <div class="mapbox" id="mapbox">
-        <svg id="map" viewBox="0 0 1000 470" role="img" aria-label="World map of 2026 tennis tournaments">
+        <svg id="map" viewBox="0 0 1000 470" role="img" aria-label="World map of %YEAR% tennis tournaments">
           <path class="sphere" id="sphere"></path>
           <path class="land" id="land"></path>
           <g id="markers"></g>
@@ -50,7 +50,7 @@
 </section>
 
 <section>
-  <div class="sec-head"><div><p class="eyebrow">Jan – Nov 2026</p><h2>All tournaments</h2></div><p>Every covered event with its dates, surface and champions, one page each.</p></div>
+  <div class="sec-head"><div><p class="eyebrow">Jan – Nov %YEAR%</p><h2>All tournaments</h2></div><p>Every covered event with its dates, surface and champions, one page each.</p></div>
   <!--ALL_TOURNAMENTS-->
 </section>
 
@@ -149,7 +149,7 @@ function showTip(t, x, y){
 
 function renderList(){
   const list = filtered().filter(inMonth).sort((a,b) => d(a.s) - d(b.s));
-  $('#listTitle').textContent = S.month === null ? '2026 full season' : MONTH[S.month];
+  $('#listTitle').textContent = S.month === null ? `${YEAR} full season` : MONTH[S.month];
   const done = list.filter(t => status(t) === 'done').length;
   $('#listCount').textContent = list.length ? `${list.length} tournaments · ${done} completed · ${list.length-done} live or upcoming` : '';
   const ul = $('#evlist'); ul.innerHTML = '';
@@ -192,7 +192,7 @@ function renderDetail(){
     <div class="meta"><span class="st ${st}">${ST[st]}</span><span class="chip mono">${range(t)}</span><span class="chip"><i class="dot ${t.sf}"></i>${SF[t.sf]}${t.indoor ? ' · indoor' : ''}</span><span class="chip">${t.tour === 'BOTH' ? 'ATP & WTA' : t.tour} ${LV[t.lv].n}</span></div>
     ${res}${t.note ? `<p class="ex">${t.note}</p>` : ''}${draws}
     <a class="slamlink" href="${tHref(t)}">${keys.length ? 'Full draw, players and results' : 'Tournament page'} →</a>
-    ${t.lv === 'GS' ? `<a class="slamlink" href="archive.html#${t.id}">${t.name} champions since 2000 →</a>` : ''}
+    ${t.lv === 'GS' ? `<a class="slamlink" href="${ROOT_UP}archive.html#${t.id}">${t.name} champions since 2000 →</a>` : ''}
     ${srcLine(keys, resKeys(t))}`;
 }
 function renderAll(full = true){

@@ -8,6 +8,8 @@ const slugify = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(
 const TBY = Object.fromEntries(T.map(t => [t.id, t]));
 const TOP = {};
 ['ATP','WTA'].forEach(tour => PLAYERS[tour].forEach(p => { TOP[slugify(p.n)] = {...p, tour}; }));
+// Early in a season some of the top 10 are in no covered draw yet: list them anyway, so their cards and pages link up
+for (const s in TOP) if (!PEOPLE[s]) PEOPLE[s] = [TOP[s].n, ''];
 const TOURLABEL = {ATP:'ATP singles', WTA:'WTA singles'};
 
 const pName = s => PEOPLE[s] ? PEOPLE[s][0] : s;
@@ -20,7 +22,8 @@ const pLink = (s, label) => PEOPLE[s] ? `<a class="pl" href="${pHref(s)}">${esc(
 const nameLink = n => PEOPLE[slugify(n)] ? pLink(slugify(n), n) : esc(n);
 
 const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const COMPILED = 'October 5, 2026';
+// Dates from the season file (src/seasons/<year>/season.js), written out for display
+const COMPILED = longDate(COMPILED_DATE), RANKED = longDate(RANK_DATE);
 // US Eastern time, e.g. "Oct 11, 10:32 AM ET": EDT or EST is picked from the date
 const ET = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
 const et = iso => `${ET.format(new Date(iso))} ET`;
@@ -33,7 +36,7 @@ const srcTitle = u => decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g, ' '
 const resKeys = t => t.res.map(r => `${t.id}/${r.t === 'Mixed' ? 'Team' : r.t}`);
 const srcLine = (...keys) => {
   const ks = [...new Set(keys.flat())].filter(k => SRC[k]);
-  if (!ks.length) return `<p class="src">Source: entered by hand from Wikipedia’s 2026 season pages · compiled ${COMPILED}</p>`;
+  if (!ks.length) return `<p class="src">Source: entered by hand from Wikipedia’s ${YEAR} season pages · compiled ${COMPILED}</p>`;
   const a = (k, label) => `<a href="${SRC[k].u}" rel="external" title="${esc(srcTitle(SRC[k].u))}">${label}</a>`;
   const at = ks.map(k => SRC[k].at).sort().pop();
   return `<p class="src">Source: ${ks.length === 1 ? a(ks[0], 'Wikipedia') : `Wikipedia (${ks.map(k => a(k, k.split('/')[1])).join(', ')})`} · updated <time datetime="${at}">${et(at)}</time></p>`;
@@ -52,7 +55,8 @@ const loser = m => m.w === 0 ? m.b : m.a;
 const opp = (m, s) => m.a === s ? m.b : m.a;
 const BYP = {};
 const pMatches = s => BYP[s] || [];
-const pTour = s => (pMatches(s)[0] || {}).tour || (TOP[s] || {}).tour || '';
+// Tour from the player's matches, else from a draw they are entered in (a bye, or a draw not started), else the top 10
+const pTour = s => (pMatches(s)[0] || {}).tour || (Object.keys(DRAWS).find(k => DRAWS[k].e && s in DRAWS[k].e) || '').split('/')[1] || (TOP[s] || {}).tour || '';
 
 function record(s, f = () => true){
   let w = 0, l = 0;
@@ -65,7 +69,7 @@ const h2h = (a, b) => pMatches(a).filter(m => opp(m, a) === b);
 const titles = s => pMatches(s).filter(m => played(m) && m.round.toLowerCase() === 'final' && winner(m) === s);
 
 /* ---------- Elo ----------
-   Everyone starts at 1500. Each counted 2026 match moves both players by K·(result − expected),
+   Everyone starts at 1500. Each counted match of the season moves both players by K·(result − expected),
    K = 250 / (matches played + 5)^0.4, so ratings settle as a player's sample grows (the FiveThirtyEight tennis Elo).
    A separate rating is kept per surface; a prediction blends overall and surface ratings 50/50. */
 const ELO0 = 1500;
@@ -162,7 +166,7 @@ function predCard(m){
       <tr><td>Overall Elo</td><td class="mono">${r0(P.ea.r)} <span class="ex">(${P.ea.n} m)</span></td><td class="mono">${r0(P.eb.r)} <span class="ex">(${P.eb.n} m)</span></td></tr>
       <tr><td>${SF[sf]}-court Elo</td><td class="mono">${r0(P.ea.sf[sf].r)} <span class="ex">(${P.ea.sf[sf].n} m)</span></td><td class="mono">${r0(P.eb.sf[sf].r)} <span class="ex">(${P.eb.sf[sf].n} m)</span></td></tr>
       <tr><td>Blended (50/50)</td><td class="mono"><b>${r0(P.ra)}</b></td><td class="mono"><b>${r0(P.rb)}</b></td></tr>
-      <tr><td>2026 record</td><td class="mono">${ra.w}–${ra.l}</td><td class="mono">${rb.w}–${rb.l}</td></tr>
+      <tr><td>${YEAR} record</td><td class="mono">${ra.w}–${ra.l}</td><td class="mono">${rb.w}–${rb.l}</td></tr>
       <tr><td>${SF[sf]}-court record</td><td class="mono">${sa.w}–${sa.l} · ${pct(sa.pct)}</td><td class="mono">${sb.w}–${sb.l} · ${pct(sb.pct)}</td></tr>
       <tr><td>Head-to-head</td><td class="mono">${wa}</td><td class="mono">${ms.length - wa}</td></tr>
       <tr><td>Last 10</td><td>${formChips(m.a)}</td><td>${formChips(m.b)}</td></tr>
@@ -307,7 +311,7 @@ function tieCard(key){
 
 const methodNote = () => `<div class="panel method" id="method">
   <h3>How the win probabilities work</h3>
-  <p>Every completed match in the 2026 draws this site covers (${MATCHES.filter(counts).length.toLocaleString('en-US')} matches from ${Object.keys(DRAWS).length} Wikipedia draw pages, walkovers excluded) updates an Elo rating. Everyone starts at ${ELO0}; after each match the winner gains and the loser drops K × (1 − expected score), with K = 250 / (matches played + 5)<sup>0.4</sup>, so a player’s rating moves less as their record grows. A separate rating is kept for hard, clay and grass. For a match, each player’s overall and surface ratings are averaged, and the chance of winning is 1 / (1 + 10<sup>(opponent − player) / 400</sup>).</p>
+  <p>Every completed match in the ${YEAR} draws this site covers (${MATCHES.filter(counts).length.toLocaleString('en-US')} matches from ${Object.keys(DRAWS).length} Wikipedia draw pages, walkovers excluded) updates an Elo rating. Everyone starts at ${ELO0}; after each match the winner gains and the loser drops K × (1 − expected score), with K = 250 / (matches played + 5)<sup>0.4</sup>, so a player’s rating moves less as their record grows. A separate rating is kept for hard, clay and grass. For a match, each player’s overall and surface ratings are averaged, and the chance of winning is 1 / (1 + 10<sup>(opponent − player) / 400</sup>).</p>
   <p class="ex">Limits: only covered tournaments count (no Challengers, qualifying or most 250s), every rating starts fresh in January, and injuries or retirements mid-event are not modelled. Treat the numbers as an estimate, not a forecast.</p>
 </div>`;
 
@@ -318,8 +322,7 @@ const TOURNAME = {ATP:'ATP men', WTA:'WTA women'};
 // Home: the four Slam champions and the last three and next three events
 const slamBoard = () => SLAM_IDS.map(id => TBY[id]).map(t => `<div>
   <span class="slam"><i class="dot ${t.sf}"></i>${t.name}</span>
-  <span class="w">${nameLink(t.res[0].w)} <small>ATP</small></span>
-  <span class="w">${nameLink(t.res[1].w)} <small>WTA</small></span>
+  ${['ATP','WTA'].map(tour => { const r = t.res.find(x => x.t === tour); return `<span class="w">${r ? nameLink(r.w) : `<span class="ex">${status(t) === 'up' ? range(t) : 'In progress'}</span>`} <small>${tour}</small></span>`; }).join('\n  ')}
 </div>`).join('');
 function recentList(){
   const sorted = [...T].sort((a,b) => d(a.s) - d(b.s));
@@ -328,8 +331,9 @@ function recentList(){
     const st = status(t), sub = t.res[0] ? `Won by ${t.res.map(r => r.w).join(' · ')}` : `${range(t)} · ${t.city}`;
     return `<a href="${tHref(t)}"><i class="dot ${t.sf}"></i><span><span class="nm">${t.name}</span><br><span class="sub">${sub}</span></span><span class="st ${st}">${ST[st]}</span></a>`;
   }).join('')
-  // Once the season is over, fill the upcoming slots with next season's first events (NEXT in data.js; no pages yet, so they link to Wikipedia)
-  + (typeof NEXT === 'undefined' ? [] : NEXT.filter(t => TODAY <= d(t.e)).slice(0, 3 - next.length)).map(t =>
+  // Once the season is over, fill the upcoming slots with next season's first events (NEXT in season.js; no pages yet, so they link to Wikipedia).
+  // Not in an archive (ROOT_UP set): next season has its own pages by then, linked from the archive banner.
+  + (typeof NEXT === 'undefined' || ROOT_UP ? [] : NEXT.filter(t => TODAY <= d(t.e)).slice(0, 3 - next.length)).map(t =>
     `<a href="${wikiUrl(t.w)}" rel="external"><i class="dot ${t.sf}"></i><span><span class="nm">${t.name} ${d(t.s).getFullYear()}</span><br><span class="sub">${range(t)}${t.approx ? ' (tentative)' : ''} · ${t.city}</span></span><span class="st ${status(t)}">${ST[status(t)]}</span></a>`).join('');
 }
 // Statistics: ranking points and covered titles per tour, then career majors. v is 'all', 'ATP' or 'WTA'.
@@ -343,15 +347,15 @@ function statsHtml(v){
   };
   const slams = tours.flatMap(t => PLAYERS[t].map(p => ({...p, t}))).filter(p => p.gs > 0).sort((a,b) => b.gs - a.gs);
   return tours.map(tour =>
-      panel(`${tour} ranking points`, `Top 10, rankings of Sept 28, 2026`,
+      panel(`${tour} ranking points`, `Top 10, rankings of ${RANKED}`,
         hbarsHtml(PLAYERS[tour].map(p => ({n:`${p.rk}. ${p.n}`, v:p.pts, tip:`${p.n} · ${p.co} · ${p.pts.toLocaleString('en-US')} pts`})), 12000, [0,3000,6000,9000,12000], ''))
-    + panel(`${tour} titles in covered events`, `Only the ${T.length} tournaments this site covers (Slams, 1000s, 500s and some 250s), not the full 2026 season`,
+    + panel(`${tour} titles in covered events`, `Only the ${T.length} tournaments this site covers (Slams, 1000s, 500s and some 250s), not the full ${YEAR} season`,
         hbarsHtml(titles(tour).map(r => ({n:r.n, v:r.v, tip:`${r.n} · ${r.ev.join(', ')}`})), 6, [0,2,4,6], ''))).join('')
-    + panel(`Career Grand Slam singles titles, current top 10${tours.length > 1 ? 's' : ''}`, `Through the 2026 US Open, ${tours.length > 1 ? 'ATP and WTA combined' : TOURNAME[v]} · <a href="archive.html">every champion since 2000 →</a>`,
+    + panel(`Career Grand Slam singles titles, current top 10${tours.length > 1 ? 's' : ''}`, `Through the ${GS_THROUGH}, ${tours.length > 1 ? 'ATP and WTA combined' : TOURNAME[v]} · <a href="${BASE}${ROOT_UP}archive.html">every champion since 2000 →</a>`,
         hbarsHtml(slams.map(p => ({n:tours.length > 1 ? `${p.n} (${p.t})` : p.n, v:p.gs, tip:`${p.n} · ${p.gs} major titles`})), 8, [0,2,4,6,8], ''), true);
 }
-const statsSrc = () => srcStatic([[RANK_SRC.ATP, 'Wikipedia, ATP rankings'], [RANK_SRC.WTA, 'Wikipedia, WTA rankings']], `ranking points of Sept 28, 2026 · compiled ${COMPILED}`)
-  + `<p class="src">Titles: the finals on each <a href="${BASE}season.html">tournament page</a>, each linked to its Wikipedia draw (fetched ${et(FETCHED)}). Career majors: <a href="${wikiUrl("List of Grand Slam men's singles champions")}" rel="external">men’s</a> and <a href="${wikiUrl("List of Grand Slam women's singles champions")}" rel="external">women’s</a> champions lists on Wikipedia, through the 2026 US Open.</p>`;
+const statsSrc = () => srcStatic([[RANK_SRC.ATP, 'Wikipedia, ATP rankings'], [RANK_SRC.WTA, 'Wikipedia, WTA rankings']], `ranking points of ${RANKED} · compiled ${COMPILED}`)
+  + `<p class="src">Titles: the finals on each <a href="${BASE}season.html">tournament page</a>, each linked to its Wikipedia draw (fetched ${et(FETCHED)}). Career majors: <a href="${wikiUrl("List of Grand Slam men's singles champions")}" rel="external">men’s</a> and <a href="${wikiUrl("List of Grand Slam women's singles champions")}" rel="external">women’s</a> champions lists on Wikipedia, through the ${GS_THROUGH}.</p>`;
 // Players: the top-10 cards and the profile panel of the selected player (a PLAYERS entry with its tour)
 const topPlayers = tours => tours.flatMap(t => PLAYERS[t].map(p => ({...p, tour:t})));
 function playerFinals(p){
@@ -383,16 +387,16 @@ function playerDetail(p){
         <div><dt>Racket</dt><dd>${p.racket}</dd></div>
         <div><dt>Elo rating</dt><dd class="num">${Math.round(eloOf(s).r)} <span class="ex">from ${eloOf(s).n} covered matches</span></dd></div>
       </dl>
-      <a class="slamlink" href="${pHref(s)}">Full profile: head-to-head and every 2026 result →</a>
-      ${srcStatic([[pWiki(s), `Wikipedia, ${PEOPLE[s][2] || p.n}`], [RANK_SRC[p.tour], `Wikipedia, ${p.tour} rankings`]], `rankings of Sept 28, 2026 · compiled ${COMPILED}`)}
+      <a class="slamlink" href="${pHref(s)}">Full profile: head-to-head and every ${YEAR} result →</a>
+      ${srcStatic([[pWiki(s), `Wikipedia, ${PEOPLE[s][2] || p.n}`], [RANK_SRC[p.tour], `Wikipedia, ${p.tour} rankings`]], `rankings of ${RANKED} · compiled ${COMPILED}`)}
     </div>
     <div class="tablebox">
       <p class="eyebrow" style="margin-bottom:6px">Last 10 matches</p>
       ${formChips(s)}
-      <p class="eyebrow" style="margin:14px 0 6px">Win rate by surface, 2026</p>
+      <p class="eyebrow" style="margin:14px 0 6px">Win rate by surface, ${YEAR}</p>
       ${surfaceTable(s)}
-      <p class="eyebrow" style="margin:14px 0 6px">2026 finals (covered events)</p>
-      ${f.length ? `<table><thead><tr><th>Tournament</th><th>Result</th><th>Opponent</th><th>Score</th></tr></thead><tbody>${f.map(x => `<tr><td><i class="dot ${x.t.sf}"></i> <a href="${tHref(x.t)}">${x.t.name}</a> <span class="ex mono">${fmt(x.t.e)}</span></td><td>${x.won ? '<b>Won</b>' : 'Runner-up'}</td><td>${nameLink(x.o)}</td><td class="mono ex">${x.sc}</td></tr>`).join('')}</tbody></table>` : '<p class="ex">No 2026 finals among the tournaments covered on this site.</p>'}
+      <p class="eyebrow" style="margin:14px 0 6px">${YEAR} finals (covered events)</p>
+      ${f.length ? `<table><thead><tr><th>Tournament</th><th>Result</th><th>Opponent</th><th>Score</th></tr></thead><tbody>${f.map(x => `<tr><td><i class="dot ${x.t.sf}"></i> <a href="${tHref(x.t)}">${x.t.name}</a> <span class="ex mono">${fmt(x.t.e)}</span></td><td>${x.won ? '<b>Won</b>' : 'Runner-up'}</td><td>${nameLink(x.o)}</td><td class="mono ex">${x.sc}</td></tr>`).join('')}</tbody></table>` : `<p class="ex">No ${YEAR} finals among the tournaments covered on this site.</p>`}
       <p class="src">Form and surface records: ${pMatches(s).filter(counts).length} matches from ${new Set(pMatches(s).map(m => m.key)).size} Wikipedia draw pages, fetched ${et(FETCHED)}. <a href="${pHref(s)}#sources">Every source</a></p>
     </div>`;
 }
@@ -422,11 +426,11 @@ function tournamentBody(t){
   return `<div class="page-head">
   <p class="eyebrow">${esc(t.city)}, ${esc(t.co)} · ${t.tour === 'BOTH' ? 'ATP &amp; WTA' : t.tour} ${LV[t.lv].n}</p>
   <h1>${esc(t.name)}</h1>
-  <div class="meta"><span class="st ${st}">${ST[st]}</span><span class="chip mono">${range(t)}, 2026${t.approx ? ' (tentative)' : ''}</span><span class="chip"><i class="dot ${t.sf}"></i>${SF[t.sf]}${t.indoor ? ' · indoor' : ''}</span>${keys.filter(k => !k.endsWith('/Team')).map(k => `<a class="chip" href="#${k.split('/')[1].toLowerCase()}">${TOURLABEL[k.split('/')[1]]} draw ↓</a>`).join('')}${tk ? '<a class="chip" href="#ties">Ties &amp; schedule ↓</a>' : ''}</div>
+  <div class="meta"><span class="st ${st}">${ST[st]}</span><span class="chip mono">${range(t)}, ${YEAR}${t.approx ? ' (tentative)' : ''}</span><span class="chip"><i class="dot ${t.sf}"></i>${SF[t.sf]}${t.indoor ? ' · indoor' : ''}</span>${keys.filter(k => !k.endsWith('/Team')).map(k => `<a class="chip" href="#${k.split('/')[1].toLowerCase()}">${TOURLABEL[k.split('/')[1]]} draw ↓</a>`).join('')}${tk ? '<a class="chip" href="#ties">Ties &amp; schedule ↓</a>' : ''}</div>
 </div>
 ${res}${none}${tk ? tiesSection(t, tk) : ''}${draws}
 ${draws.includes('class="pred"') ? `<section>${methodNote()}</section>` : ''}
-<p class="tlinks"><a class="slamlink" href="${BASE}season.html#${t.id}">See it on the season map →</a>${t.lv === 'GS' ? ` <a class="slamlink" href="${BASE}archive.html#${t.id}">${esc(t.name)} champions since 2000 →</a>` : ''}</p>
+<p class="tlinks"><a class="slamlink" href="${BASE}season.html#${t.id}">See it on the season map →</a>${t.lv === 'GS' ? ` <a class="slamlink" href="${BASE}${ROOT_UP}archive.html#${t.id}">${esc(t.name)} champions since 2000 →</a>` : ''}</p>
 ${srcLine(keys, resKeys(t), tk || [])}`;
 }
 
@@ -447,12 +451,12 @@ function playerBody(s){
 </div>
 <section class="pgrid">
   <div class="panel tbox">
-    <h2>2026 at a glance</h2>
+    <h2>${YEAR} at a glance</h2>
     <dl class="facts">
       <div><dt>Win–loss (covered events)</dt><dd class="num">${all.w}–${all.l} <span class="ex">${pct(all.pct)}</span></dd></div>
       <div><dt>Titles (covered events)</dt><dd class="num">${tl.length}${tl.length ? ` <span class="ex">${tl.map(m => esc(m.t.name)).join(', ')}</span>` : ''}</dd></div>
       <div><dt>Elo rating</dt><dd class="num">${r0(e.r)} <span class="ex">${rk >= 0 ? `No. ${rk + 1} on the ${tour} tour by Elo` : `from ${e.n} matches`}</span></dd></div>
-      ${top ? `<div><dt>Ranking points</dt><dd class="num">${top.pts.toLocaleString('en-US')} <span class="ex">Sept 28, 2026</span></dd></div>
+      ${top ? `<div><dt>Ranking points</dt><dd class="num">${top.pts.toLocaleString('en-US')} <span class="ex">${RANKED}</span></dd></div>
       <div><dt>Age</dt><dd class="num">${age(top.b)} <span class="ex">(born ${fmt(top.b)}, ${top.b.slice(0, 4)})</span></dd></div>
       <div><dt>Plays</dt><dd>${esc(top.h)}</dd></div>
       <div><dt>Career major singles titles</dt><dd class="num">${top.gs}</dd></div>
@@ -469,19 +473,19 @@ function playerBody(s){
 </section>
 ${nxt.length ? `<section><div class="sec-head"><div><p class="eyebrow">${esc(nxt[0].t.name)}</p><h2>Next match</h2></div></div><div class="preds">${nxt.map(predCard).join('')}</div></section>` : ''}
 <section>
-  <div class="sec-head"><div><p class="eyebrow">Covered 2026 draws</p><h2>Head-to-head</h2></div></div>
+  <div class="sec-head"><div><p class="eyebrow">Covered ${YEAR} draws</p><h2>Head-to-head</h2></div></div>
   <div class="panel tablebox" style="padding:8px 14px"><table><thead><tr><th>Opponent</th><th class="n">W–L</th><th>Last meeting</th></tr></thead><tbody>
   ${oppRows.map(r => `<tr><td>${pLink(r.o)}</td><td class="n mono">${r.w}–${r.l}</td><td><span class="ex"><a href="${tHref(r.last.t)}">${esc(r.last.t.name)}</a>, ${esc(r.last.round.toLowerCase())} · ${winner(r.last) === s ? 'won' : 'lost'} ${esc(r.last.sc)}</span></td></tr>`).join('')}
   </tbody></table></div>
 </section>
 <section>
-  <div class="sec-head"><div><p class="eyebrow">${ms.length} matches</p><h2>All 2026 results</h2></div></div>
+  <div class="sec-head"><div><p class="eyebrow">${ms.length} matches</p><h2>All ${YEAR} results</h2></div></div>
   ${[...byT].reverse().map(g => `<details class="round"><summary><a href="${tHref(g.t)}">${esc(g.t.name)}</a> <span class="ex">${range(g.t)} · ${g.ms.map(m => m.w < 0 ? '·' : winner(m) === s ? 'W' : 'L').join(' ')}</span></summary><ul class="mlist">${g.ms.map(m => matchLine(m, s)).join('')}</ul></details>`).join('')}
 </section>
 <section>
   <div class="panel tbox srcbox" id="sources">
     <h3>Sources</h3>
-    <p class="src">Profile: <a href="${pWiki(s)}" rel="external">Wikipedia, ${esc(PEOPLE[s][2] || name)}</a>${top ? ` · ranking: <a href="${RANK_SRC[tour]}" rel="external">Wikipedia, ${tour} rankings</a> of Sept 28, 2026 · compiled ${COMPILED}` : ''}</p>
+    <p class="src">Profile: <a href="${pWiki(s)}" rel="external">Wikipedia, ${esc(PEOPLE[s][2] || name)}</a>${top ? ` · ranking: <a href="${RANK_SRC[tour]}" rel="external">Wikipedia, ${tour} rankings</a> of ${RANKED} · compiled ${COMPILED}` : ''}</p>
     <p class="src">Matches, form, surface records and Elo come from these draw pages, fetched <time datetime="${FETCHED}">${et(FETCHED)}</time>:</p>
     <ul class="srclist">${keysUsed.map(k => `<li><a href="${SRC[k].u}" rel="external">${esc(srcTitle(SRC[k].u))}</a> <span class="ex">revised ${et(SRC[k].at)}</span></li>`).join('')}</ul>
   </div>

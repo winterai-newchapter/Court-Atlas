@@ -232,6 +232,10 @@ td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabula
 
 footer{padding-block:48px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px}
 footer p{max-width:80ch}
+footer .seasons a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+/* banner on an archived season's pages */
+.archbar{background:var(--sunk);border-bottom:1px solid var(--line);font-size:14px}
+.archbar p{padding-block:10px;margin:0}
 
 /* base (sub-pages are served without the artifact skeleton) */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}

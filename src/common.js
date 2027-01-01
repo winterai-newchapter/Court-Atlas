@@ -11,6 +11,8 @@ const el = (tag, attrs={}, html='') => {
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const d = s => new Date(s + 'T12:00:00');
+// '2026-09-28' → 'September 28, 2026'
+const longDate = s => `${MONTH[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}, ${s.slice(0, 4)}`;
 const fmt = s => { const x = d(s); return `${MON[x.getMonth()]} ${x.getDate()}`; };
 const range = t => { const a = d(t.s), b = d(t.e); return a.getMonth() === b.getMonth() ? `${MON[a.getMonth()]} ${a.getDate()}–${b.getDate()}` : `${fmt(t.s)} – ${fmt(t.e)}`; };
 const status = t => TODAY < d(t.s) ? 'up' : (TODAY > d(t.e) ? 'done' : 'live');
@@ -52,7 +54,7 @@ const SLAM_IDS = ['ao','rg','wim','uso'];
 const CHAMPS = {ATP:{...PAST_SLAMS.ATP}, WTA:{...PAST_SLAMS.WTA}};
 ['ATP','WTA'].forEach(tour => {
   const row = SLAM_IDS.map(id => { const r = T.find(t => t.id === id).res.find(x => x.t === tour); return r ? r.w : undefined; });
-  if (row.some(Boolean)) CHAMPS[tour][2026] = row;
+  if (row.some(Boolean)) CHAMPS[tour][YEAR] = row;
 });
 const archTours = A => A.tour === 'all' ? ['ATP','WTA'] : [A.tour];
 const archYears = A => Object.keys(CHAMPS.ATP).map(Number).filter(y => A.era === 'all' || (y >= +A.era && y < +A.era + 10)).sort((a,b) => b - a);
