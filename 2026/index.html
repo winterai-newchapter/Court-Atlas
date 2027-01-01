@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=dcc96f60">
+<link rel="stylesheet" href="styles.css?v=974befcf">
 <script src="map.js?v=25b1b19f"></script>
 <script src="data.js?v=2ef356ad"></script>
 <script src="draws.js?v=51aeffbf"></script>
@@ -159,7 +159,6 @@ const g = $('#pts');
   const grp = el('g', {class:st});
   if (st === 'live') grp.appendChild(el('circle', {class:'ring', cx:x, cy:y, r:LV[t.lv].r*1.4}));
   const sh = surfaceShape(t.sf, x, y, LV[t.lv].r*.85);
-  if (st === 'up') sh.setAttribute('stroke', `var(--${t.sf})`);
   sh.appendChild(el('title', {}, `${t.name} · ${range(t)}`));
   grp.appendChild(sh); g.appendChild(grp);
 });

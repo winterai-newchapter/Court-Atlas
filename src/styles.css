@@ -93,8 +93,7 @@ section{padding-block:48px 8px}
 #map .land{fill:var(--land);stroke:var(--surface);stroke-width:.4}
 #map .sphere{fill:var(--sunk)}
 #map .mk{cursor:pointer}
-#map .mk:not(.up) .shape{stroke:var(--surface)}
-#map .mk.up .shape{fill:var(--surface)!important;stroke-width:2}
+#map .mk .shape{stroke:var(--surface)}
 #map .mk:hover .shape,#map .mk.sel .shape{stroke:var(--ink)}
 #map .ring,.minimap .ring{fill:none;stroke:var(--live);animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
@@ -261,10 +260,8 @@ a{color:inherit}
 .minimap{display:block;width:100%;height:auto;aspect-ratio:1000/470}
 .minimap .land{fill:var(--land);stroke:var(--bg);stroke-width:.4}
 .minimap .sphere{fill:var(--sunk)}
-.minimap .shape{stroke-width:1}
-.minimap g:not(.up)>.shape{stroke:var(--bg)}
+.minimap .shape{stroke:var(--bg);stroke-width:1}
 .minimap a .shape:hover{stroke:var(--ink);stroke-width:2}
-.minimap .up .shape{fill:var(--bg)!important;stroke-width:2}
 .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 @media (max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.topics{grid-template-columns:1fr}}

@@ -1,7 +1,7 @@
 <div class="page-head">
   <p class="eyebrow">ATP &amp; WTA · draws updated <span id="asof"></span></p>
   <h1>Season Map</h1>
-  <p>Pick a tournament on the map to see who is still in, the next matches and results so far, or the final once it is played. Step through the year month by month. Marker shape shows the surface (● hard, ■ clay, ◆ grass), size shows the tier, hollow markers haven’t been played yet, and pulsing markers are in progress now.</p>
+  <p>Pick a tournament on the map to see who is still in, the next matches and results so far, or the final once it is played. Step through the year month by month. Marker shape shows the surface (● hard, ■ clay, ◆ grass), size shows the tier, and pulsing markers are in progress now.</p>
   <p class="livestamp" id="livestamp" hidden></p>
 </div>
 
@@ -128,8 +128,7 @@ function renderMarkers(){
     const m = el('g', {class:`mk ${st}${t.id === S.sel ? ' sel' : ''}`, tabindex:'0', role:'button', 'aria-label':`${t.name}, ${t.city}, ${ST[st]}`});
     if (st === 'live') m.appendChild(el('circle', {class:'ring', cx:x, cy:y, r:r*1.6, 'stroke-width':2*k}));
     const sh = surfaceShape(t.sf, x, y, r);
-    sh.setAttribute('stroke-width', (st === 'up' ? 2 : 1.2)*k);
-    if (st === 'up') sh.setAttribute('stroke', `var(--${t.sf})`);
+    sh.setAttribute('stroke-width', 1.2*k);
     m.appendChild(sh);
     const pick = () => { S.sel = t.id; renderAll(false); };
     m.addEventListener('click', pick);

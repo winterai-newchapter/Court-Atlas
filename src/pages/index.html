@@ -101,7 +101,6 @@ const g = $('#pts');
   const grp = el('g', {class:st});
   if (st === 'live') grp.appendChild(el('circle', {class:'ring', cx:x, cy:y, r:LV[t.lv].r*1.4}));
   const sh = surfaceShape(t.sf, x, y, LV[t.lv].r*.85);
-  if (st === 'up') sh.setAttribute('stroke', `var(--${t.sf})`);
   sh.appendChild(el('title', {}, `${t.name} · ${range(t)}`));
   grp.appendChild(sh); g.appendChild(grp);
 });

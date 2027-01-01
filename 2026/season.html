@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=dcc96f60">
+<link rel="stylesheet" href="styles.css?v=974befcf">
 <script src="map.js?v=25b1b19f"></script>
 <script src="data.js?v=2ef356ad"></script>
 <script src="draws.js?v=51aeffbf"></script>
@@ -45,7 +45,7 @@
 <div class="page-head">
   <p class="eyebrow">ATP &amp; WTA · draws updated <span id="asof">Dec 31, 6:39 AM ET</span></p>
   <h1>Season Map</h1>
-  <p>Pick a tournament on the map to see who is still in, the next matches and results so far, or the final once it is played. Step through the year month by month. Marker shape shows the surface (● hard, ■ clay, ◆ grass), size shows the tier, hollow markers haven’t been played yet, and pulsing markers are in progress now.</p>
+  <p>Pick a tournament on the map to see who is still in, the next matches and results so far, or the final once it is played. Step through the year month by month. Marker shape shows the surface (● hard, ■ clay, ◆ grass), size shows the tier, and pulsing markers are in progress now.</p>
   <p class="livestamp" id="livestamp" hidden></p>
 </div>
 
@@ -172,8 +172,7 @@ function renderMarkers(){
     const m = el('g', {class:`mk ${st}${t.id === S.sel ? ' sel' : ''}`, tabindex:'0', role:'button', 'aria-label':`${t.name}, ${t.city}, ${ST[st]}`});
     if (st === 'live') m.appendChild(el('circle', {class:'ring', cx:x, cy:y, r:r*1.6, 'stroke-width':2*k}));
     const sh = surfaceShape(t.sf, x, y, r);
-    sh.setAttribute('stroke-width', (st === 'up' ? 2 : 1.2)*k);
-    if (st === 'up') sh.setAttribute('stroke', `var(--${t.sf})`);
+    sh.setAttribute('stroke-width', 1.2*k);
     m.appendChild(sh);
     const pick = () => { S.sel = t.id; renderAll(false); };
     m.addEventListener('click', pick);
